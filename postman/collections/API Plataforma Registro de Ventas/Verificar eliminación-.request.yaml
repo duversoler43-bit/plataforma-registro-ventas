@@ -1,0 +1,6 @@
+$kind: http-request
+name: Verificar eliminación.
+description: ""
+url: http://localhost:3000/api/ventas
+method: GET
+order: 7098

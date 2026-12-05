@@ -1,0 +1,6 @@
+$kind: http-request
+name: GET - Consultar todas las ventas
+description: ""
+url: http://localhost:3000/api/ventas
+method: GET
+order: 1965

@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar cuenta | Plataforma de ventas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f4f9;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .contenedor {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .icono {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #1e293b;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .descripcion {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            color: #334155;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        .codigo {
+            text-align: center;
+            font-size: 26px;
+            letter-spacing: 9px;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        #mensaje {
+            margin-top: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 22px;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <div class="icono">📧</div>
+
+        <h1>Verificar tu cuenta</h1>
+
+        <p class="descripcion">
+            Hemos enviado un código de seguridad a tu correo electrónico.
+            Escríbelo a continuación para activar tu cuenta.
+            El código tiene una validez de 10 minutos.
+        </p>
+
+        <form id="formularioVerificacion">
+
+            <label for="correo">Correo electrónico</label>
+
+            <input
+                type="email"
+                id="correo"
+                placeholder="ejemplo@gmail.com"
+                required
+            >
+
+            <label for="codigo">Código de verificación</label>
+
+            <input
+                type="text"
+                id="codigo"
+                class="codigo"
+                placeholder="000000"
+                maxlength="6"
+                minlength="6"
+                pattern="[0-9]{6}"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                required
+            >
+
+            <button type="submit" id="botonVerificar">
+                Verificar mi cuenta
+            </button>
+
+        </form>
+
+        <div id="mensaje" role="status" aria-live="polite"></div>
+
+        <a href="login.html" class="volver">
+            Volver al inicio de sesión
+        </a>
+
+    </div>
+
+    <script>
+        const formulario = document.getElementById('formularioVerificacion');
+        const mensaje = document.getElementById('mensaje');
+        const boton = document.getElementById('botonVerificar');
+
+        formulario.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const correo = document.getElementById('correo').value.trim();
+            const codigo = document.getElementById('codigo').value.trim();
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+                mensaje.style.color = '#dc2626';
+                mensaje.textContent = 'Ingresa un correo electrónico válido.';
+                return;
+            }
+
+            if (!/^\d{6}$/.test(codigo)) {
+                mensaje.style.color = '#dc2626';
+                mensaje.textContent = 'El código debe contener seis números.';
+                return;
+            }
+
+            boton.disabled = true;
+            boton.textContent = 'Verificando...';
+            mensaje.textContent = '';
+
+            try {
+                const respuesta = await fetch('/api/verificar-cuenta', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        correo: correo,
+                        codigo: codigo
+                    })
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    mensaje.style.color = '#dc2626';
+                    mensaje.textContent = resultado.mensaje || 'No fue posible verificar la cuenta.';
+                    return;
+                }
+
+                mensaje.style.color = '#16a34a';
+                mensaje.textContent = resultado.mensaje;
+
+                document.getElementById('codigo').value = '';
+
+                if (resultado.mensaje.includes('verificada correctamente')) {
+                    formulario.style.display = 'none';
+                    setTimeout(function() {
+                        window.location.href = 'login.html';
+                    }, 3000);
+                }
+
+            } catch (error) {
+                mensaje.style.color = '#dc2626';
+                mensaje.textContent = 'No hay conexión con el servidor. Intenta nuevamente.';
+            } finally {
+                boton.disabled = false;
+                boton.textContent = 'Verificar mi cuenta';
+            }
+        });
+    </script>
+
+</body>
+</html>

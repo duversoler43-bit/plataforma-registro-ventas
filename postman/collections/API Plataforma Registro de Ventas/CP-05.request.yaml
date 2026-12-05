@@ -1,0 +1,20 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/ventas
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"cliente\": \"\",\r
+
+    \    \"producto\": \"Teclado\",\r
+
+    \    \"cantidad\": 2,\r
+
+    \    \"precioUnitario\": 30000,\r
+
+    \    \"fecha\": \"2026-11-29\"\r
+
+    }\r\n"
+order: 13098

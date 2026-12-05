@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/ventas
+method: POST
+body:
+  type: json
+  content: ""
+order: 14098

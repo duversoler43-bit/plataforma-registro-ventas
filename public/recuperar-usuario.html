@@ -1,112 +1,529 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recuperar usuario</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f6f9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-    }
-    .card {
-      background: #ffffff;
-      padding: 24px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      width: 100%;
-      max-width: 380px;
-    }
-    h1 {
-      font-size: 20px;
-      margin-top: 0;
-      margin-bottom: 12px;
-    }
-    p {
-      font-size: 14px;
-      color: #555;
-      margin-bottom: 18px;
-    }
-    label {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 6px;
-      font-weight: bold;
-    }
-    input {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 14px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      box-sizing: border-box;
-      font-size: 14px;
-    }
-    button {
-      width: 100%;
-      padding: 11px;
-      background-color: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #1d4ed8;
-    }
-    #mensaje {
-      margin-top: 14px;
-      font-size: 14px;
-      text-align: center;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recuperar usuario | DUVER REGISTRO</title>
+
+<style>
+:root {
+    --navy: #0F2744;
+    --navy-deep: #091729;
+    --blue: #0095FF;
+    --blue-hover: #0082E0;
+    --white: #FFFFFF;
+    --muted: #CBD5E1;
+    --border: rgba(148,163,184,.28);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--white);
+    background: linear-gradient(145deg, var(--navy-deep), var(--navy) 55%, #061322);
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.card {
+    padding: 34px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(30,41,59,.97), rgba(15,39,68,.98));
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 50px rgba(0,0,0,.4);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(0,149,255,.13);
+    color: var(--blue);
+    font-size: 31px;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.brand-sub {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+h1 {
+    margin: 0 0 12px;
+    text-align: center;
+    font-size: 24px;
+}
+
+.description {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.icon-user {
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0,149,255,.13);
+    border: 1px solid rgba(0,149,255,.35);
+    color: #38BDF8;
+    font-size: 30px;
+}
+
+.method-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.method {
+    min-height: 45px;
+    border: 1px solid rgba(148,163,184,.4);
+    border-radius: 8px;
+    background: rgba(9,23,41,.7);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.method.active {
+    border-color: var(--blue);
+    background: rgba(0,149,255,.15);
+    color: white;
+    box-shadow: 0 0 0 2px rgba(0,149,255,.10);
+}
+
+.method:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+.input-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(148,163,184,.4);
+    outline: none;
+    background: rgba(9,23,41,.7);
+    color: white;
+    font-size: 15px;
+    transition: .2s;
+}
+
+input::placeholder { color: #94A3B8; }
+
+input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0,149,255,.17);
+}
+
+input:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    width: 100%;
+    min-height: 49px;
+    border: none;
+    border-radius: 8px;
+    background: var(--blue);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-primary:hover { background: var(--blue-hover); }
+
+.btn-primary:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.notice {
+    margin-top: 12px;
+    padding: 11px;
+    border-radius: 8px;
+    color: #FDE68A;
+    background: rgba(234,179,8,.09);
+    border: 1px solid rgba(234,179,8,.25);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.message {
+    display: none;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.success {
+    display: block;
+    color: #86EFAC;
+    background: rgba(34,197,94,.10);
+    border: 1px solid rgba(34,197,94,.25);
+}
+
+.message.error {
+    display: block;
+    color: #FCA5A5;
+    background: rgba(239,68,68,.10);
+    border: 1px solid rgba(239,68,68,.25);
+}
+
+.access-links {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.access-links a {
+    color: #93C5FD;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.access-links a:hover { text-decoration: underline; }
+
+.footer {
+    margin-top: 25px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(148,163,184,.16);
+    color: #94A3B8;
+    text-align: center;
+    font-size: 11px;
+}
+
+@media(max-width:480px) {
+    .card { padding: 26px 21px; }
+}
+</style>
 </head>
+
 <body>
-  <div class="card">
-    <h1>Recuperar usuario</h1>
-    <p>Ingresa tu correo electrónico registrado para consultar o recuperar tu usuario.</p>
 
-    <form id="formRecuperarUsuario">
-      <label for="correo">Correo electrónico</label>
-      <input type="email" id="correo" name="correo" required placeholder="correo@ejemplo.com" />
+<div class="container">
+    <main class="card">
 
-      <button type="submit">Recuperar usuario</button>
-    </form>
+        <div class="brand">
+            <div class="brand-icon">↗</div>
+            <div>
+                <div class="brand-name">DUVER</div>
+                <span class="brand-sub">REGISTRO</span>
+            </div>
+        </div>
 
-    <div id="mensaje"></div>
-  </div>
+        <div class="icon-user">👤</div>
 
-  <script>
-    const form = document.getElementById('formRecuperarUsuario');
-    const mensaje = document.getElementById('mensaje');
+        <h1>Recuperar usuario</h1>
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      mensaje.textContent = 'Consultando...';
+        <p class="description">
+            ¿Olvidaste tus datos de acceso? Selecciona el medio
+            con el que registraste tu cuenta para solicitar
+            la información de recuperación.
+        </p>
 
-      const correo = document.getElementById('correo').value.trim();
+        <span class="method-label">Selecciona cómo deseas recuperar tu usuario:</span>
 
-      try {
-        const res = await fetch('/api/recuperar-usuario', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ correo })
+        <div class="methods">
+            <button type="button" class="method active" id="opcionCorreo">
+                ✉ Correo electrónico
+            </button>
+
+            <button type="button" class="method" id="opcionTelefono">
+                ☎ Número de teléfono
+            </button>
+        </div>
+
+        <form id="formRecuperarUsuario">
+
+            <div class="input-group" id="campoCorreo">
+                <label for="correo">Correo electrónico registrado</label>
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    placeholder="Ingresa tu correo electrónico"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                >
+            </div>
+
+            <div class="input-group" id="campoTelefono" hidden>
+                <label for="telefono">Número de teléfono registrado</label>
+                <input
+                    type="tel"
+                    id="telefono"
+                    name="telefono"
+                    placeholder="Ingresa tu número de teléfono"
+                    autocomplete="tel"
+                    maxlength="20"
+                    disabled
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="btn-primary"
+                id="btnRecuperar"
+            >
+                RECUPERAR USUARIO
+            </button>
+
+        </form>
+
+        <div class="notice" id="avisoTelefono" hidden>
+            La recuperación mediante número de teléfono estará disponible próximamente.
+            Por el momento, puedes recuperar tu usuario utilizando tu correo electrónico.
+        </div>
+
+        <div
+            id="mensaje"
+            class="message"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+        <div class="access-links">
+            <a href="/login.html">← Volver al inicio de sesión</a>
+        </div>
+
+        <div class="footer">
+            © 2026 DUVER REGISTRO<br>
+            Sistema de Control de Ventas e Inventario
+        </div>
+
+    </main>
+</div>
+
+<script>
+const formulario = document.getElementById('formRecuperarUsuario');
+const correo = document.getElementById('correo');
+const telefono = document.getElementById('telefono');
+const boton = document.getElementById('btnRecuperar');
+const mensaje = document.getElementById('mensaje');
+
+const opcionCorreo = document.getElementById('opcionCorreo');
+const opcionTelefono = document.getElementById('opcionTelefono');
+
+const campoCorreo = document.getElementById('campoCorreo');
+const campoTelefono = document.getElementById('campoTelefono');
+const avisoTelefono = document.getElementById('avisoTelefono');
+
+let metodoSeleccionado = 'correo';
+
+function mostrarMensaje(texto, tipo) {
+    mensaje.textContent = texto;
+    mensaje.className = 'message ' + tipo;
+}
+
+function limpiarMensaje() {
+    mensaje.textContent = '';
+    mensaje.className = 'message';
+}
+
+function seleccionarMetodo(metodo) {
+    metodoSeleccionado = metodo;
+    limpiarMensaje();
+
+    if (metodo === 'correo') {
+        opcionCorreo.classList.add('active');
+        opcionTelefono.classList.remove('active');
+
+        campoCorreo.hidden = false;
+        campoTelefono.hidden = true;
+
+        correo.disabled = false;
+        correo.required = true;
+
+        telefono.disabled = true;
+        telefono.required = false;
+
+        avisoTelefono.hidden = true;
+        boton.disabled = false;
+        boton.textContent = 'RECUPERAR USUARIO';
+    } else {
+        opcionTelefono.classList.add('active');
+        opcionCorreo.classList.remove('active');
+
+        campoCorreo.hidden = true;
+        campoTelefono.hidden = false;
+
+        correo.disabled = true;
+        correo.required = false;
+
+        telefono.disabled = true;
+        telefono.required = false;
+
+        avisoTelefono.hidden = false;
+        boton.disabled = true;
+        boton.textContent = 'PRÓXIMAMENTE';
+    }
+}
+
+opcionCorreo.addEventListener('click', function() {
+    seleccionarMetodo('correo');
+});
+
+opcionTelefono.addEventListener('click', function() {
+    seleccionarMetodo('telefono');
+});
+
+formulario.addEventListener('submit', async function(evento) {
+    evento.preventDefault();
+
+    if (metodoSeleccionado === 'telefono') {
+        mostrarMensaje(
+            'La recuperación por teléfono todavía no está disponible. Utiliza el correo electrónico.',
+            'error'
+        );
+        return;
+    }
+
+    const email = correo.value.trim().toLowerCase();
+
+    if (!email) {
+        mostrarMensaje(
+            'Por favor, ingresa tu correo electrónico.',
+            'error'
+        );
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        mostrarMensaje(
+            'Ingresa un correo electrónico válido.',
+            'error'
+        );
+        return;
+    }
+
+    boton.disabled = true;
+    boton.textContent = 'PROCESANDO...';
+    limpiarMensaje();
+
+    try {
+        const respuesta = await fetch('/api/recuperar-usuario', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                correo: email
+            })
         });
 
-        const data = await res.json();
-        mensaje.style.color = res.ok ? 'green' : 'crimson';
-        mensaje.textContent = data.mensaje || (res.ok ? 'Solicitud enviada.' : 'No se pudo procesar.');
-      } catch (error) {
-        mensaje.style.color = 'crimson';
-        mensaje.textContent = 'Error de conexión con el servidor.';
-      }
-    });
-  </script>
+        const texto = await respuesta.text();
+        let resultado;
+
+        try {
+            resultado = JSON.parse(texto);
+        } catch {
+            throw new Error(
+                'El servidor respondió con un formato inesperado.'
+            );
+        }
+
+        if (!respuesta.ok) {
+            throw new Error(
+                resultado.mensaje ||
+                resultado.error ||
+                'No fue posible procesar la solicitud.'
+            );
+        }
+
+        mostrarMensaje(
+            resultado.mensaje ||
+            'Solicitud recibida. Revisa tu correo electrónico.',
+            'success'
+        );
+
+    } catch (error) {
+        console.error('Error al recuperar usuario:', error);
+
+        mostrarMensaje(
+            error.message || 'No se pudo conectar con el servidor.',
+            'error'
+        );
+
+    } finally {
+        if (metodoSeleccionado === 'correo') {
+            boton.disabled = false;
+            boton.textContent = 'RECUPERAR USUARIO';
+        }
+    }
+});
+</script>
+
 </body>
 </html>
+```

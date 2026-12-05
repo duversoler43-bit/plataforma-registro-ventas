@@ -1,139 +1,416 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Iniciar sesión</title>
+  <title>Iniciar Sesión - DUVER REGISTRO</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f6f9;
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #0F2744;
+      color: #FFFFFF;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      margin: 0;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
     }
-    .card {
-      background: #ffffff;
-      padding: 24px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    .tech-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 25%, rgba(0, 149, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(30, 64, 115, 0.45), transparent 50%),
+        linear-gradient(160deg, #0b1c33 0%, #0F2744 55%, #091729 100%);
+    }
+
+    .tech-bg svg {
       width: 100%;
-      max-width: 380px;
+      height: 100%;
+      opacity: 0.34;
     }
-    h1 {
-      font-size: 20px;
-      margin-top: 0;
-      margin-bottom: 12px;
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 34px 32px 26px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 39, 68, 0.90) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     }
-    p {
-      font-size: 14px;
-      color: #555;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
       margin-bottom: 18px;
     }
-    label {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 6px;
-      font-weight: bold;
+
+    .brand-mark {
+      width: 52px;
+      height: 46px;
+      flex-shrink: 0;
     }
-    input {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 14px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      box-sizing: border-box;
-      font-size: 14px;
-    }
-    button {
-      width: 100%;
-      padding: 11px;
-      background-color: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #1d4ed8;
-    }
-    .links {
-      margin-top: 14px;
-      font-size: 13px;
-      text-align: center;
+
+    .brand-text {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      line-height: 1.02;
     }
-    .links a {
-      color: #2563eb;
-      text-decoration: none;
+
+    .brand-name {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #FFFFFF;
     }
-    .links a:hover {
-      text-decoration: underline;
+
+    .brand-sub {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      color: #CBD5E1;
+      margin-top: 2px;
     }
-    #mensaje {
-      margin-top: 14px;
-      font-size: 14px;
+
+    h1 {
+      margin: 0 0 22px 0;
       text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: #CBD5E1;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      height: 46px;
+      padding: 0 44px 0 42px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background-color: rgba(15, 39, 68, 0.55);
+      color: #FFFFFF;
+      font-size: 15px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    input::placeholder {
+      color: #CBD5E1;
+      opacity: 0.92;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #0095FF;
+      background-color: rgba(15, 39, 68, 0.8);
+      box-shadow: 0 0 0 3px rgba(0, 149, 255, 0.22);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #CBD5E1;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    .toggle-pass:hover {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-ingresar {
+      width: 100%;
+      height: 48px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 8px;
+      background-color: #0095FF;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(0, 149, 255, 0.35);
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-ingresar:hover {
+      background-color: #0082E0;
+    }
+
+    .btn-ingresar:active {
+      transform: scale(0.99);
+    }
+
+    .btn-ingresar:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    #mensaje {
+      margin-top: 12px;
+      min-height: 18px;
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    .access-links {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .access-links a {
+      color: #E2E8F0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .access-links a:hover {
+      color: #0095FF;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      text-align: center;
+      font-size: 11.5px;
+      color: #CBD5E1;
+      letter-spacing: 0.2px;
     }
   </style>
 </head>
+
 <body>
+  <div class="tech-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#38BDF8" stroke-width="1" fill="none">
+        <line x1="80" y1="120" x2="260" y2="210" />
+        <line x1="260" y1="210" x2="190" y2="390" />
+        <line x1="260" y1="210" x2="430" y2="150" />
+        <line x1="1120" y1="140" x2="1290" y2="260" />
+        <line x1="1290" y1="260" x2="1180" y2="440" />
+        <line x1="1290" y1="260" x2="1390" y2="520" />
+        <line x1="140" y1="680" x2="310" y2="760" />
+        <line x1="1150" y1="690" x2="1320" y2="790" />
+      </g>
+      <g fill="#38BDF8">
+        <circle cx="80" cy="120" r="3" />
+        <circle cx="260" cy="210" r="4" />
+        <circle cx="190" cy="390" r="3" />
+        <circle cx="430" cy="150" r="3" />
+        <circle cx="1120" cy="140" r="3" />
+        <circle cx="1290" cy="260" r="4" />
+        <circle cx="1180" cy="440" r="3" />
+        <circle cx="1390" cy="520" r="3" />
+        <circle cx="140" cy="680" r="3" />
+        <circle cx="310" cy="760" r="3" />
+        <circle cx="1150" cy="690" r="3" />
+        <circle cx="1320" cy="790" r="3" />
+      </g>
+    </svg>
+  </div>
+
   <div class="card">
-    <h1>Iniciar sesión</h1>
-    <p>Ingresa tu usuario o correo y tu contraseña para entrar.</p>
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="arrowGrad" x1="4" y1="50" x2="54" y2="8" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0095FF" />
+            <stop offset="100%" stop-color="#60A5FA" />
+          </linearGradient>
+        </defs>
+        <path d="M5 46L19 32L27 39L45 19H35V11H57V33H49V23L29 46L21 39L11 50L5 46Z" fill="url(#arrowGrad)" />
+        <rect x="23" y="31" width="22" height="17" rx="3.5" fill="#1E293B" stroke="#38BDF8" stroke-width="2" />
+        <path d="M29 31V26.5C29 23.4624 31.4624 21 34 21C36.5376 21 39 23.4624 39 26.5V31" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+        <circle cx="34" cy="38.5" r="2" fill="#38BDF8" />
+        <rect x="33.1" y="39.5" width="1.8" height="4" rx="0.9" fill="#38BDF8" />
+      </svg>
+
+      <div class="brand-text">
+        <span class="brand-name">DUVER</span>
+        <span class="brand-sub">REGISTRO</span>
+      </div>
+    </div>
+
+    <h1>Iniciar Sesión</h1>
 
     <form id="formLogin">
-      <label for="usuario">Usuario o correo</label>
-      <input type="text" id="usuario" name="usuario" required placeholder="tu_usuario o correo@ejemplo.com" />
+      <div class="input-group">
+        <span class="input-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-3.314 3.582-6 8-6s8 2.686 8 6" />
+          </svg>
+        </span>
+        <input type="text" id="usuario" name="usuario" required placeholder="Usuario" autocomplete="username" />
+      </div>
 
-      <label for="contrasena">Contraseña</label>
-      <input type="password" id="contrasena" name="contrasena" required placeholder="••••••••" />
+      <div class="input-group">
+        <span class="input-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+        </span>
+        <input type="password" id="contrasena" name="contrasena" required placeholder="Contraseña" autocomplete="current-password" />
+        <button type="button" class="toggle-pass" id="togglePassword" aria-label="Mostrar u ocultar contraseña">
+          <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
 
-      <button type="submit">Entrar</button>
+      <button type="submit" class="btn-ingresar" id="btnIngresar">
+        <span>INGRESAR</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+          <polyline points="10 17 15 12 10 7" />
+          <line x1="15" y1="12" x2="3" y2="12" />
+        </svg>
+      </button>
     </form>
 
-    <div id="mensaje"></div>
+    <div id="mensaje" role="status" aria-live="polite"></div>
 
-    <div class="links">
-      <a href="/recuperar-usuario.html">Recuperar usuario</a>
+    <div class="access-links">
+      <a href="/crear-cuenta.html">Crear cuenta</a>
       <a href="/recuperar-contrasena.html">Recuperar contraseña</a>
-      <a href="/verificar-cuenta.html">Verificar cuenta</a>
+      <a href="/recuperar-usuario.html">Recuperar usuario</a>
+    </div>
+
+    <div class="footer-note">
+      © 2024 DUVER REGISTRO - Sistema de Control de Ventas e Inventario
     </div>
   </div>
 
   <script>
     const form = document.getElementById('formLogin');
     const mensaje = document.getElementById('mensaje');
+    const inputPass = document.getElementById('contrasena');
+    const togglePass = document.getElementById('togglePassword');
+    const botonIngresar = document.getElementById('btnIngresar');
 
+    // Mostrar u ocultar contraseña.
+    togglePass.addEventListener('click', () => {
+      const esPassword = inputPass.type === 'password';
+      inputPass.type = esPassword ? 'text' : 'password';
+    });
+
+    // Procesar inicio de sesión.
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      mensaje.style.color = '#CBD5E1';
       mensaje.textContent = 'Ingresando...';
+      botonIngresar.disabled = true;
 
       const usuario = document.getElementById('usuario').value.trim();
-      const contrasena = document.getElementById('contrasena').value;
+      const contrasena = inputPass.value;
 
       try {
         const res = await fetch('/api/login', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ usuario, contrasena })
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            correo: usuario,
+            contrasena: contrasena
+          })
         });
 
         const data = await res.json();
-        mensaje.style.color = res.ok ? 'green' : 'crimson';
-        mensaje.textContent = data.mensaje || (res.ok ? 'Sesión iniciada.' : 'Credenciales incorrectas.');
 
-        if (res.ok && data.redirigir) {
-          window.location.href = data.redirigir;
+        if (!res.ok) {
+          mensaje.style.color = '#F87171';
+          mensaje.textContent = data.mensaje || 'Credenciales incorrectas.';
+          return;
         }
+
+        // Verificar que el servidor haya enviado el token.
+        if (!data.token) {
+          mensaje.style.color = '#F87171';
+          mensaje.textContent = 'El servidor no entregó el token de acceso.';
+          return;
+        }
+
+        // Guardar el token de autenticación.
+        localStorage.setItem('token', data.token);
+
+        // Guardar los datos del usuario.
+        localStorage.setItem(
+          'usuario',
+          JSON.stringify(data.usuario || {})
+        );
+
+        mensaje.style.color = '#4ADE80';
+        mensaje.textContent = data.mensaje || 'Sesión iniciada correctamente.';
+
+        // Redirigir al panel.
+        window.location.href = data.redirigir || '/panel.html';
+
       } catch (error) {
-        mensaje.style.color = 'crimson';
+        console.error('Error de inicio de sesión:', error);
+
+        mensaje.style.color = '#F87171';
         mensaje.textContent = 'Error de conexión con el servidor.';
+      } finally {
+        botonIngresar.disabled = false;
       }
     });
   </script>

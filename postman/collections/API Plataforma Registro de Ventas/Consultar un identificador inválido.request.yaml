@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/ventas/abc
+method: GET
+order: 8098

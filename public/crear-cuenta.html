@@ -1,47 +1,807 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crear cuenta</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta - Duver Registro</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #0b1d33;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(0,149,255,.16), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(56,189,248,.11), transparent 45%),
+        linear-gradient(165deg,#081526 0%,#0b1d33 52%,#0e2440 100%);
+      color: #fff;
+    }
+
+    .contenedor {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 18px 36px;
+    }
+
+    .encabezado {
+      background: linear-gradient(135deg,#0f2744 0%,#15355c 100%);
+      border: 1px solid rgba(56,189,248,.25);
+      box-shadow: 0 14px 32px rgba(2,10,22,.45);
+      padding: 22px 26px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      padding-right: 14px;
+      border-right: 1px solid rgba(148,163,184,.25);
+    }
+
+    .logo-svg {
+      width: 50px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .logo-texto {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.04;
+    }
+
+    .logo-titulo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: .6px;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #38bdf8;
+      margin-top: 2px;
+    }
+
+    .encabezado-info h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+
+    .encabezado-info p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .btn-nav {
+      background: rgba(30,41,59,.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148,163,184,.24);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .btn-nav:hover,
+    .btn-nav.activo {
+      background: linear-gradient(135deg,#0095ff 0%,#0077d4 100%);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .tarjeta {
+      background: linear-gradient(180deg,rgba(15,39,68,.96),rgba(12,31,55,.96));
+      border: 1px solid rgba(148,163,184,.2);
+      border-left: 4px solid #0095ff;
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 30px rgba(2,10,22,.35);
+    }
+
+    .tarjeta h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .tarjeta p {
+      margin: 0 0 16px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .paso-bloque {
+      background: linear-gradient(180deg,rgba(30,41,59,.78),rgba(22,33,51,.85));
+      border: 1px solid rgba(148,163,184,.2);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .paso-titulo {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .selector-canal {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(180px,1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-canal {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,.3);
+      background: rgba(11,29,51,.75);
+      color: #cbd5e1;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-canal.seleccionado {
+      background: rgba(0,149,255,.2);
+      border-color: #0095ff;
+      color: #fff;
+    }
+
+    .campo {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,.32);
+      background: rgba(11,29,51,.82);
+      color: #fff;
+      font-size: 14px;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #0095ff;
+      box-shadow: 0 0 0 3px rgba(0,149,255,.2);
+    }
+
+    .fila-verificacion {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .fila-verificacion input {
+      flex: 1 1 220px;
+    }
+
+    .clave-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .clave-wrap input {
+      padding-right: 84px;
+    }
+
+    .btn-ver-clave {
+      position: absolute;
+      right: 8px;
+      background: #0f2744;
+      color: #e2e8f0;
+      border: 1px solid rgba(148,163,184,.3);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-accion {
+      background: #0f2744;
+      color: #fff;
+      border: 1px solid rgba(0,149,255,.65);
+      border-radius: 10px;
+      padding: 0 18px;
+      min-height: 44px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-accion:hover {
+      background: #0095ff;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .btn-principal {
+      background: linear-gradient(135deg,#0095ff 0%,#0077d4 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,149,255,.32);
+    }
+
+    .btn-principal:hover {
+      background: linear-gradient(135deg,#1aa1ff 0%,#0082e6 100%);
+    }
+
+    .acciones-finales {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .enlace-secundario {
+      color: #38bdf8;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    #estadoVerificacion,
+    #mensajeRegistro {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    .lista-opciones {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      line-height: 1.8;
+      color: #e2e8f0;
+      font-size: 14px;
+    }
+
+    .lista-opciones a {
+      color: #38bdf8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    @media (max-width:640px) {
+      .encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .logo-marca {
+        border-right: none;
+        border-bottom: 1px solid rgba(148,163,184,.25);
+        padding: 0 0 12px;
+        width: 100%;
+      }
+
+      .selector-canal {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <h1>Crear cuenta</h1>
-  <form id="formCrearCuenta">
-    <label>
-      Nombre:
-      <input type="text" name="nombre" required />
-    </label>
-    <br /><br />
-    <label>
-      Correo:
-      <input type="email" name="correo" required />
-    </label>
-    <br /><br />
-    <label>
-      Contraseña:
-      <input type="password" name="contrasena" required />
-    </label>
-    <br /><br />
-    <button type="submit">Registrarse</button>
-  </form>
-  <p id="respuesta"></p>
+<main class="contenedor">
 
-  <script>
-    const form = document.getElementById('formCrearCuenta');
-    const respuesta = document.getElementById('respuesta');
+  <header class="encabezado">
+    <div class="logo-marca">
+      <svg class="logo-svg" viewBox="0 0 64 56" fill="none"
+        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="duverArrowGrad" x1="4" y1="50" x2="54" y2="8">
+            <stop offset="0%" stop-color="#0095FF"/>
+            <stop offset="100%" stop-color="#60A5FA"/>
+          </linearGradient>
+        </defs>
+        <path d="M5 46L19 32L27 39L45 19H35V11H57V33H49V23L29 46L21 39L11 50L5 46Z"
+          fill="url(#duverArrowGrad)"/>
+        <rect x="23" y="31" width="22" height="17" rx="3.5"
+          fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M29 31V26.5C29 23.4624 31.4624 21 34 21C36.5376 21 39 23.4624 39 26.5V31"
+          stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="34" cy="38.5" r="2" fill="#38BDF8"/>
+        <rect x="33.1" y="39.5" width="1.8" height="4" rx=".9" fill="#38BDF8"/>
+      </svg>
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const datos = Object.fromEntries(new FormData(form).entries());
-      const res = await fetch('/api/crear-cuenta', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(datos)
-      });
-      const data = await res.json();
-      respuesta.textContent = data.mensaje;
+      <div class="logo-texto">
+        <span class="logo-titulo">DUVER</span>
+        <span class="logo-sub">REGISTRO</span>
+      </div>
+    </div>
+
+    <div class="encabezado-info">
+      <h1>Duver Registro</h1>
+      <p>Panel principal de administración y registro de ventas</p>
+    </div>
+  </header>
+
+  <nav class="menu">
+    <a href="panel.html" class="btn-nav">Inicio</a>
+    <a href="crear-cuenta.html" class="btn-nav activo">Crear cuenta</a>
+  </nav>
+
+  <section class="tarjeta">
+    <h2>Crear cuenta</h2>
+    <p>
+      Completa tus datos, verifica tu correo electrónico
+      y define tu contraseña de acceso.
+    </p>
+
+    <form id="formCrearCuenta" novalidate>
+
+      <div class="paso-bloque">
+        <p class="paso-titulo">1. Datos de contacto</p>
+
+        <div class="campo">
+          <label for="usuario">Nombre de usuario</label>
+          <input type="text" id="usuario" required
+            placeholder="Ej. Duver Soler">
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Número de teléfono</label>
+          <input type="tel" id="telefono"
+            placeholder="Ej. 3001234567">
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" required
+            placeholder="Ej. usuario@correo.com">
+        </div>
+
+        <div class="campo">
+          <label>Canal de verificación</label>
+
+          <div class="selector-canal">
+            <button type="button"
+              class="btn-canal seleccionado"
+              data-canal="correo">
+              Enviar código al correo
+            </button>
+
+            <button type="button"
+              class="btn-canal"
+              data-canal="telefono">
+              Enviar código al número
+            </button>
+          </div>
+
+          <div class="fila-verificacion">
+            <button type="button" id="btnEnviarCodigo"
+              class="btn-accion">
+              Enviar código al correo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="paso-bloque">
+        <p class="paso-titulo">2. Verificación del código</p>
+
+        <div class="campo">
+          <label for="codigoVerificacion">
+            Código de verificación
+          </label>
+
+          <div class="fila-verificacion">
+            <input type="text" id="codigoVerificacion"
+              maxlength="6" inputmode="numeric"
+              placeholder="Código de 6 dígitos">
+
+            <button type="button" id="btnVerificarCodigo"
+              class="btn-accion">
+              Verificar código
+            </button>
+          </div>
+
+          <div id="estadoVerificacion"></div>
+        </div>
+      </div>
+
+      <div class="paso-bloque">
+        <p class="paso-titulo">3. Contraseña de acceso</p>
+
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <div class="clave-wrap">
+            <input type="password" id="contrasena"
+              required minlength="8"
+              placeholder="Mínimo 8 caracteres">
+            <button type="button" class="btn-ver-clave"
+              data-objetivo="contrasena">Mostrar</button>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="confirmarContrasena">
+            Confirmar contraseña
+          </label>
+          <div class="clave-wrap">
+            <input type="password" id="confirmarContrasena"
+              required placeholder="Repite la contraseña">
+            <button type="button" class="btn-ver-clave"
+              data-objetivo="confirmarContrasena">Mostrar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="acciones-finales">
+        <button type="submit" class="btn-principal">
+          Crear cuenta
+        </button>
+
+        <a href="login.html" class="enlace-secundario">
+          Volver a iniciar sesión
+        </a>
+      </div>
+
+      <div id="mensajeRegistro"></div>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Opciones del sistema</h2>
+    <p>Selecciona la operación que deseas realizar:</p>
+
+    <ul class="lista-opciones">
+      <li>
+        <a href="crear-cuenta.html">Crear cuenta</a>:
+        registrar un nuevo usuario.
+      </li>
+      <li>
+        <a href="recuperar-usuario.html">Recuperar usuario</a>:
+        consultar el usuario registrado.
+      </li>
+      <li>
+        <a href="recuperar-contrasena.html">Recuperar contraseña</a>:
+        restablecer la clave de acceso.
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+  const formulario = document.getElementById('formCrearCuenta');
+  const btnEnviar = document.getElementById('btnEnviarCodigo');
+  const btnVerificar = document.getElementById('btnVerificarCodigo');
+
+  const estado = document.getElementById('estadoVerificacion');
+  const mensaje = document.getElementById('mensajeRegistro');
+
+  const botonesCanal = document.querySelectorAll('.btn-canal');
+
+  let registroIniciado = false;
+  let codigoVerificado = false;
+  let correoRegistrado = '';
+
+  function mostrar(elemento, texto, color = '#cbd5e1') {
+    elemento.textContent = texto;
+    elemento.style.color = color;
+  }
+
+  function correoValido(valor) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
+  }
+
+  function obtenerDatos() {
+    return {
+      nombre: document.getElementById('usuario').value.trim(),
+      correo: document.getElementById('correo').value.trim().toLowerCase(),
+      contrasena: document.getElementById('contrasena').value,
+      confirmar: document.getElementById('confirmarContrasena').value
+    };
+  }
+
+  // Mostrar u ocultar contraseñas
+  document.querySelectorAll('.btn-ver-clave').forEach(boton => {
+    boton.addEventListener('click', () => {
+      const campo = document.getElementById(boton.dataset.objetivo);
+      const mostrarClave = campo.type === 'password';
+
+      campo.type = mostrarClave ? 'text' : 'password';
+      boton.textContent = mostrarClave ? 'Ocultar' : 'Mostrar';
     });
-  </script>
+  });
+
+  // El envío por teléfono todavía no está habilitado.
+  botonesCanal.forEach(boton => {
+    boton.addEventListener('click', () => {
+      if (boton.dataset.canal === 'telefono') {
+        mostrar(
+          estado,
+          'La verificación por teléfono todavía no está habilitada. Selecciona correo electrónico.',
+          '#f87171'
+        );
+        return;
+      }
+
+      botonesCanal.forEach(b => b.classList.remove('seleccionado'));
+      boton.classList.add('seleccionado');
+    });
+  });
+
+  // Si se modifica el correo, se debe iniciar una nueva verificación.
+  document.getElementById('correo').addEventListener('input', () => {
+    const correoActual = obtenerDatos().correo;
+
+    if (correoActual !== correoRegistrado) {
+      registroIniciado = false;
+      codigoVerificado = false;
+
+      mostrar(
+        estado,
+        'El correo cambió. Debes solicitar un nuevo código.'
+      );
+    }
+  });
+
+  // Registrar usuario y enviar el código de verificación.
+  async function registrarYEnviarCodigo() {
+    const datos = obtenerDatos();
+
+    if (datos.nombre.length < 3) {
+      mostrar(mensaje, 'Ingresa un nombre de al menos 3 caracteres.', '#f87171');
+      return;
+    }
+
+    if (!correoValido(datos.correo)) {
+      mostrar(mensaje, 'Ingresa un correo electrónico válido.', '#f87171');
+      return;
+    }
+
+    if (datos.contrasena.length < 8) {
+      mostrar(mensaje, 'La contraseña debe tener mínimo 8 caracteres.', '#f87171');
+      return;
+    }
+
+    if (datos.contrasena !== datos.confirmar) {
+      mostrar(mensaje, 'Las contraseñas no coinciden.', '#f87171');
+      return;
+    }
+
+    btnEnviar.disabled = true;
+
+    mostrar(estado, 'Registrando cuenta y enviando código al correo...');
+
+    try {
+      const respuesta = await fetch('/api/registrar', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          nombre: datos.nombre,
+          correo: datos.correo,
+          contrasena: datos.contrasena
+        })
+      });
+
+      const resultado = await respuesta.json();
+
+      if (respuesta.status === 201 || respuesta.status === 202) {
+        registroIniciado = true;
+        codigoVerificado = false;
+        correoRegistrado = datos.correo;
+
+        mostrar(
+          estado,
+          resultado.mensaje,
+          respuesta.status === 201 ? '#4ade80' : '#f87171'
+        );
+
+        mostrar(
+          mensaje,
+          'Ahora introduce el código de seis dígitos que recibiste en tu correo.',
+          '#38bdf8'
+        );
+      } else {
+        mostrar(
+          estado,
+          resultado.mensaje || 'No fue posible registrar la cuenta.',
+          '#f87171'
+        );
+      }
+
+    } catch (error) {
+      mostrar(estado, 'Error de conexión con el servidor.', '#f87171');
+    } finally {
+      btnEnviar.disabled = false;
+    }
+  }
+
+  // Primer envío: registra la cuenta.
+  // Los siguientes envíos: solicitan otro código.
+  btnEnviar.addEventListener('click', async () => {
+    if (!registroIniciado) {
+      await registrarYEnviarCodigo();
+      return;
+    }
+
+    const correo = obtenerDatos().correo;
+
+    if (!correoValido(correo) || correo !== correoRegistrado) {
+      mostrar(estado, 'Comprueba el correo registrado.', '#f87171');
+      return;
+    }
+
+    btnEnviar.disabled = true;
+    mostrar(estado, 'Solicitando un nuevo código...');
+
+    try {
+      const respuesta = await fetch('/api/reenviar-codigo', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ correo })
+      });
+
+      const resultado = await respuesta.json();
+
+      mostrar(
+        estado,
+        resultado.mensaje || 'Respuesta recibida.',
+        respuesta.ok ? '#4ade80' : '#f87171'
+      );
+
+    } catch (error) {
+      mostrar(estado, 'Error de conexión con el servidor.', '#f87171');
+    } finally {
+      btnEnviar.disabled = false;
+    }
+  });
+
+  // Verificar código de seis dígitos.
+  btnVerificar.addEventListener('click', async () => {
+    const correo = obtenerDatos().correo;
+    const codigo = document.getElementById('codigoVerificacion').value.trim();
+
+    if (!registroIniciado || correo !== correoRegistrado) {
+      mostrar(
+        estado,
+        'Primero registra la cuenta y solicita el código.',
+        '#f87171'
+      );
+      return;
+    }
+
+    if (!/^\d{6}$/.test(codigo)) {
+      mostrar(
+        estado,
+        'El código debe tener exactamente seis dígitos.',
+        '#f87171'
+      );
+      return;
+    }
+
+    btnVerificar.disabled = true;
+    mostrar(estado, 'Verificando código...');
+
+    try {
+      const respuesta = await fetch('/api/verificar-cuenta', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          correo,
+          codigo
+        })
+      });
+
+      const resultado = await respuesta.json();
+
+      codigoVerificado = respuesta.ok;
+
+      mostrar(
+        estado,
+        resultado.mensaje || 'Respuesta recibida.',
+        respuesta.ok ? '#4ade80' : '#f87171'
+      );
+
+      if (respuesta.ok) {
+        mostrar(
+          mensaje,
+          '¡Correo verificado correctamente! Ya puedes iniciar sesión.',
+          '#4ade80'
+        );
+      }
+
+    } catch (error) {
+      codigoVerificado = false;
+      mostrar(estado, 'Error de conexión con el servidor.', '#f87171');
+    } finally {
+      btnVerificar.disabled = false;
+    }
+  });
+
+  // Crear cuenta: el registro ya se hizo antes de verificar el correo.
+  formulario.addEventListener('submit', async evento => {
+    evento.preventDefault();
+
+    if (!registroIniciado) {
+      await registrarYEnviarCodigo();
+      return;
+    }
+
+    if (!codigoVerificado) {
+      mostrar(
+        mensaje,
+        'Debes verificar el código recibido antes de continuar.',
+        '#f87171'
+      );
+      return;
+    }
+
+    mostrar(
+      mensaje,
+      'Tu cuenta está verificada. Ahora puedes iniciar sesión.',
+      '#4ade80'
+    );
+
+    setTimeout(() => {
+      window.location.href = 'login.html';
+    }, 1500);
+  });
+</script>
+
 </body>
 </html>
