@@ -1,12 +1,13 @@
+
 // ======================================================
 // PLATAFORMA DE VENTAS - SERVIDOR PRINCIPAL
-// Node.js + Express + MongoDB
+// Node.js + Express + MongoDB + Brevo
 // ======================================================
 
 const path = require('path');
+const https = require('https');
 const express = require('express');
 const { MongoClient, ObjectId } = require('mongodb');
-const nodemailer = require('nodemailer');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 
@@ -37,28 +38,22 @@ let garantias;
 let configuracion;
 
 // ======================================================
-// CONFIGURACIÓN DEL CORREO
+// CONFIGURACIÓN DEL CORREO - BREVO API HTTPS
 // ======================================================
 
-const smtpUsuario = (process.env.SMTP_USER || '').trim();
+const brevoApiKey = (process.env.BREVO_API_KEY || '').trim();
 
-const smtpContrasena = (process.env.SMTP_PASS || '')
-    .replace(/\s+/g, '');
+const brevoRemitente = (
+    process.env.BREVO_SENDER_EMAIL ||
+    process.env.SMTP_FROM ||
+    process.env.SMTP_USER ||
+    ''
+).trim();
 
-const smtpRemitente = (process.env.SMTP_FROM || smtpUsuario).trim();
-
-const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'smtp.gmail.com',
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: process.env.SMTP_SECURE === 'true',
-    auth: {
-        user: smtpUsuario,
-        pass: smtpContrasena
-    },
-    connectionTimeout: 15000,
-    greetingTimeout: 15000,
-    socketTimeout: 20000
-});
+const brevoNombreRemitente = (
+    process.env.BREVO_SENDER_NAME ||
+    'DUVER REGISTRO'
+).trim();
 
 // ======================================================
 // FUNCIONES AUXILIARES
@@ -137,6 +132,122 @@ function errorServidor(res, error, mensaje) {
 
 function convertirId(id) {
     return new ObjectId(id);
+}
+
+// ======================================================
+// FUNCIÓN PARA ENVIAR CORREOS MEDIANTE BREVO
+// No utiliza SMTP. Se conecta por HTTPS al puerto 443.
+// ======================================================
+
+function enviarCorreo({ to, subject, text, html }) {
+    return new Promise((resolve, reject) => {
+
+        if (!brevoApiKey) {
+            return reject(
+                new Error('Falta configurar BREVO_API_KEY en Render.')
+            );
+        }
+
+        if (!correoValido(brevoRemitente)) {
+            return reject(
+                new Error('El correo remitente de Brevo no es válido.')
+            );
+        }
+
+        if (!correoValido(to)) {
+            return reject(
+                new Error('El correo del destinatario no es válido.')
+            );
+        }
+
+        const contenido = html
+            ? { htmlContent: html }
+            : { textContent: text || '' };
+
+        const datos = JSON.stringify({
+            sender: {
+                name: brevoNombreRemitente,
+                email: brevoRemitente
+            },
+            to: [
+                {
+                    email: to
+                }
+            ],
+            subject,
+            ...contenido
+        });
+
+        const opciones = {
+            hostname: 'api.brevo.com',
+            port: 443,
+            path: '/v3/smtp/email',
+            method: 'POST',
+            headers: {
+                'accept': 'application/json',
+                'api-key': brevoApiKey,
+                'content-type': 'application/json',
+                'content-length': Buffer.byteLength(datos)
+            }
+        };
+
+        const peticion = https.request(opciones, respuesta => {
+            let cuerpo = '';
+
+            respuesta.setEncoding('utf8');
+
+            respuesta.on('data', fragmento => {
+                cuerpo += fragmento;
+            });
+
+            respuesta.on('end', () => {
+                let resultado = {};
+
+                try {
+                    resultado = cuerpo ? JSON.parse(cuerpo) : {};
+                } catch (error) {
+                    resultado = { respuesta: cuerpo };
+                }
+
+                const estado = respuesta.statusCode || 500;
+
+                if (estado < 200 || estado >= 300) {
+                    const detalle =
+                        resultado.message ||
+                        resultado.code ||
+                        resultado.respuesta ||
+                        'Brevo no pudo aceptar el correo.';
+
+                    const errorBrevo = new Error(
+                        `Brevo respondió HTTP ${estado}: ${detalle}`
+                    );
+
+                    errorBrevo.code = 'BREVO_API_ERROR';
+                    errorBrevo.statusCode = estado;
+
+                    return reject(errorBrevo);
+                }
+
+                resolve(resultado);
+            });
+        });
+
+        peticion.setTimeout(20000, () => {
+            const error = new Error(
+                'Se agotó el tiempo de conexión con Brevo.'
+            );
+
+            error.code = 'ETIMEDOUT';
+            peticion.destroy(error);
+        });
+
+        peticion.on('error', error => {
+            reject(error);
+        });
+
+        peticion.write(datos);
+        peticion.end();
+    });
 }
 
 // ======================================================
@@ -300,8 +411,7 @@ app.post('/api/registrar', async (req, res) => {
         );
 
         try {
-            await transporter.sendMail({
-                from: smtpRemitente,
+            await enviarCorreo({
                 to: email,
                 subject: 'Código de verificación de tu cuenta',
                 text:
@@ -316,12 +426,12 @@ app.post('/api/registrar', async (req, res) => {
                 `
             });
 
-            console.log(`Correo de verificación enviado a ${email}.`);
+            console.log(`Correo de verificación aceptado por Brevo para ${email}.`);
 
         } catch (errorCorreo) {
-            console.error('ERROR AL ENVIAR CORREO DE REGISTRO');
+            console.error('ERROR AL ENVIAR CORREO DE REGISTRO CON BREVO');
             console.error('Código:', errorCorreo.code || 'No disponible');
-            console.error('Respuesta:', errorCorreo.response || errorCorreo.message);
+            console.error('Respuesta:', errorCorreo.message);
 
             return res.status(202).json({
                 mensaje: 'La cuenta quedó registrada, pero no fue posible enviar el código. Revisa la configuración del correo y solicita uno nuevo.',
@@ -387,8 +497,7 @@ app.post('/api/reenviar-codigo', async (req, res) => {
         );
 
         try {
-            await transporter.sendMail({
-                from: smtpRemitente,
+            await enviarCorreo({
                 to: email,
                 subject: 'Nuevo código de verificación',
                 text: `Tu nuevo código de verificación es: ${codigo}. Este código vence en 10 minutos.`,
@@ -399,15 +508,15 @@ app.post('/api/reenviar-codigo', async (req, res) => {
                 `
             });
 
-            console.log(`Nuevo código de verificación enviado a ${email}.`);
+            console.log(`Nuevo código de verificación aceptado por Brevo para ${email}.`);
 
         } catch (errorCorreo) {
-            console.error('ERROR AL REENVIAR EL CÓDIGO');
+            console.error('ERROR AL REENVIAR EL CÓDIGO CON BREVO');
             console.error('Código:', errorCorreo.code || 'No disponible');
-            console.error('Respuesta:', errorCorreo.response || errorCorreo.message);
+            console.error('Respuesta:', errorCorreo.message);
 
             return res.status(502).json({
-                mensaje: 'No fue posible enviar el correo. Revisa la configuración SMTP de Gmail e intenta nuevamente.'
+                mensaje: 'No fue posible enviar el correo mediante Brevo. Revisa la configuración e intenta nuevamente.'
             });
         }
 
@@ -530,8 +639,7 @@ app.post('/api/recuperar-usuario', async (req, res) => {
             return res.json(respuesta);
         }
 
-        await transporter.sendMail({
-            from: smtpRemitente,
+        await enviarCorreo({
             to: usuarioEncontrado.correo,
             subject: 'Recuperación de usuario - DUVER REGISTRO',
             text:
@@ -555,7 +663,7 @@ app.post('/api/recuperar-usuario', async (req, res) => {
             `
         });
 
-        console.log(`Información de usuario enviada a ${correoIngresado}.`);
+        console.log(`Información de usuario aceptada por Brevo para ${correoIngresado}.`);
 
         return res.json(respuesta);
 
@@ -614,8 +722,7 @@ app.post('/api/recuperar-contrasena', async (req, res) => {
         );
 
         try {
-            await transporter.sendMail({
-                from: smtpRemitente,
+            await enviarCorreo({
                 to: email,
                 subject: 'Recuperación de contraseña - DUVER REGISTRO',
                 text:
@@ -635,10 +742,10 @@ app.post('/api/recuperar-contrasena', async (req, res) => {
                 `
             });
 
-            console.log(`Código de recuperación enviado a ${email}.`);
+            console.log(`Código de recuperación aceptado por Brevo para ${email}.`);
 
         } catch (errorCorreo) {
-            console.error('Error enviando código de recuperación:', errorCorreo);
+            console.error('Error enviando código de recuperación con Brevo:', errorCorreo.message);
 
             await usuarios.updateOne(
                 { _id: usuario._id },
@@ -652,7 +759,7 @@ app.post('/api/recuperar-contrasena', async (req, res) => {
             );
 
             return res.status(502).json({
-                mensaje: 'No fue posible enviar el correo. Revisa la configuración SMTP e intenta nuevamente.'
+                mensaje: 'No fue posible enviar el correo mediante Brevo. Intenta nuevamente.'
             });
         }
 
@@ -2331,22 +2438,20 @@ async function iniciarServidor() {
         console.log('--------------------------------------');
 
         // ==================================================
-        // VERIFICAR CONFIGURACIÓN SMTP DE GMAIL
+        // VERIFICAR CONFIGURACIÓN DE BREVO
         // ==================================================
 
-        if (!smtpUsuario || !smtpContrasena) {
-            console.error('SMTP: faltan SMTP_USER o SMTP_PASS en el archivo .env.');
+        if (!brevoApiKey) {
+            console.error('BREVO: falta la variable BREVO_API_KEY en Render.');
+        } else if (!correoValido(brevoRemitente)) {
+            console.error(
+                'BREVO: falta un correo remitente válido. ' +
+                'Configura BREVO_SENDER_EMAIL o SMTP_FROM en Render.'
+            );
         } else {
-            try {
-                await transporter.verify();
-                console.log('SMTP: conexión y autenticación correctas.');
-
-            } catch (errorCorreo) {
-                console.error('SMTP: no fue posible conectar o autenticar Gmail.');
-                console.error('Código:', errorCorreo.code || 'No disponible');
-                console.error('Respuesta:', errorCorreo.response || errorCorreo.message);
-                console.error('El servidor continuará funcionando, pero el envío de correos puede fallar.');
-            }
+            console.log('BREVO: clave API y correo remitente configurados.');
+            console.log(`BREVO: remitente ${brevoNombreRemitente} <${brevoRemitente}>.`);
+            console.log('BREVO: los correos se enviarán mediante HTTPS.');
         }
 
         // ==================================================
